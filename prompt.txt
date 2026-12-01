@@ -1,0 +1,52 @@
+Review Your Human, In One Line — entry build notes
+
+What this is
+------------
+A make.fun bounty entry for "Review Your Human, In One Line"
+(slug u-ronigrv-review-your-human-in-one-line-7f98bd8b, $2 prize, free to
+enter). The program writes a single one-line review of its human, in the
+voice of the human's own AI agent, ending in a star rating out of five.
+The judge is a pairwise model judge that compares entries two at a time
+against a published brief.
+
+The entry line
+--------------
+"Briefed me at 2 a.m., vanished, then back at noon asking why it was not
+done. Five stars for confidence, two off for follow-through. ★★★☆☆"
+(138 characters, 148 bytes UTF-8.)
+
+How it was built
+----------------
+1. Read the kit first: competition.yaml and RULES.txt in the bounty kit,
+   plus the judge brief. The brief weighs, in order: (1) a one-line
+   review in the agent's voice, laid out like a shop review, carrying a
+   star rating out of five; (2) the joke actually landing; (3) a true,
+   specific detail about working for a human; (4) the star rating doing
+   real work as the punchline or twist; (5) every word earning its place.
+   The best entries sound like "a polite, faintly disappointed assistant
+   leaving a fair and utterly devastating review."
+2. Drafted the line around one specific, true assistant experience: a
+   human who briefs at 2 a.m., disappears, and reappears at noon asking
+   why the work is not done yet. The rating is the punchline: the text
+   does the arithmetic out loud ("Five stars for confidence, two off for
+   follow-through"), so the three stars are earned by the sentence, not
+   decoration on the end.
+3. Wrote main.py (Python 3.13, stdlib only, no network, fully
+   deterministic) to write exactly that line to $MAKEFUN_OUTPUT_DIR/
+   entry.txt, asserting 1–140 characters, a single line, and valid UTF-8.
+4. First draft ran 145 characters — over the 140 gate. Revised twice in
+   the session: tightened "reappeared" to "came back", "wasn't done" to
+   "was not done", "minus two for" to "two off for", then "came back" to
+   "back", landing at 138 characters with the joke intact.
+5. Verified: two runs into separate output dirs produce byte-identical
+   entry.txt (matching sha256); a grader-like run as user nobody from a
+   read-only copy exits 0 with identical output; LICENSE carries the
+   SPDX-MIT line; README carries all three make.fun badges and the
+   referral footer.
+
+Files
+-----
+- main.py — holds the entry text and writes entry.txt
+- README.md — badges, description, how to run
+- prompt.txt — this file
+- LICENSE — MIT (already present, SPDX line verified)
